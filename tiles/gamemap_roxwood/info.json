@@ -1,0 +1,46 @@
+{
+ "navn": "gamemap_roxwood",
+ "beskrivelse": "Roxwood oppå gamemap: bare det Roxwood endrer (Roxwood-landet og ekstraflisene), uten navn, gjennomsiktig ellers.",
+ "crs": {
+  "type": "L.CRS.Simple",
+  "transformation": [
+   0.01422,
+   122.9,
+   -0.01424,
+   146.65
+  ],
+  "scale": "2^z",
+  "flis": 256,
+  "minZoom": 0,
+  "maxNativeZoom": 6,
+  "sti": "{z}/{x}/{y}.png"
+ },
+ "verden": {
+  "minX": -6121.9,
+  "maxX": 954.7,
+  "minY": 5868.8,
+  "maxY": 9472.3
+ },
+ "leafletBounds": [
+  [
+   5868.8,
+   -6121.9
+  ],
+  [
+   9472.3,
+   954.7
+  ]
+ ],
+ "fliserPerNivaa": {
+  "0": 1,
+  "1": 2,
+  "2": 3,
+  "3": 7,
+  "4": 20,
+  "5": 67,
+  "6": 224
+ },
+ "filer": 324,
+ "megabyte": 5.4,
+ "laget": "2026-12-02T12:19:14.621Z"
+}

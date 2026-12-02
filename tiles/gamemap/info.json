@@ -1,0 +1,46 @@
+{
+ "navn": "gamemap",
+ "beskrivelse": "Spillkartet (GTA) slik det er redigert: rent grunnkart uten navn, uten postnumre og uten racerbane-øya.",
+ "crs": {
+  "type": "L.CRS.Simple",
+  "transformation": [
+   0.01422,
+   122.9,
+   -0.01424,
+   146.65
+  ],
+  "scale": "2^z",
+  "flis": 256,
+  "minZoom": 0,
+  "maxNativeZoom": 6,
+  "sti": "{z}/{x}/{y}.png"
+ },
+ "verden": {
+  "minX": -4140,
+  "maxX": 4860,
+  "minY": -4055.6,
+  "maxY": 7814.1
+ },
+ "leafletBounds": [
+  [
+   -4055.6,
+   -4140
+  ],
+  [
+   7814.1,
+   4860
+  ]
+ ],
+ "fliserPerNivaa": {
+  "0": 1,
+  "1": 4,
+  "2": 10,
+  "3": 26,
+  "4": 85,
+  "5": 300,
+  "6": 1106
+ },
+ "filer": 1532,
+ "megabyte": 45.6,
+ "laget": "2026-12-02T12:19:03.366Z"
+}

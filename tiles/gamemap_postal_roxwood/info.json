@@ -1,0 +1,46 @@
+{
+ "navn": "gamemap_postal_roxwood",
+ "beskrivelse": "Roxwood-postnumrene, gjennomsiktig overlegg (bare med Roxwood på).",
+ "crs": {
+  "type": "L.CRS.Simple",
+  "transformation": [
+   0.01422,
+   122.9,
+   -0.01424,
+   146.65
+  ],
+  "scale": "2^z",
+  "flis": 256,
+  "minZoom": 0,
+  "maxNativeZoom": 6,
+  "sti": "{z}/{x}/{y}.png"
+ },
+ "verden": {
+  "minX": -6017.9,
+  "maxX": 887.3,
+  "minY": 5773.5,
+  "maxY": 9432.7
+ },
+ "leafletBounds": [
+  [
+   5773.5,
+   -6017.9
+  ],
+  [
+   9432.7,
+   887.3
+  ]
+ ],
+ "fliserPerNivaa": {
+  "0": 1,
+  "1": 2,
+  "2": 4,
+  "3": 8,
+  "4": 20,
+  "5": 61,
+  "6": 192
+ },
+ "filer": 288,
+ "megabyte": 0.7,
+ "laget": "2026-12-02T12:19:33.728Z"
+}

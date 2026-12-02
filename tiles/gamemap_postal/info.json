@@ -1,0 +1,46 @@
+{
+ "navn": "gamemap_postal",
+ "beskrivelse": "Postnumrene på GTA-kartet, gjennomsiktig overlegg.",
+ "crs": {
+  "type": "L.CRS.Simple",
+  "transformation": [
+   0.01422,
+   122.9,
+   -0.01424,
+   146.65
+  ],
+  "scale": "2^z",
+  "flis": 256,
+  "minZoom": 0,
+  "maxNativeZoom": 6,
+  "sti": "{z}/{x}/{y}.png"
+ },
+ "verden": {
+  "minX": -3453,
+  "maxX": 3789.2,
+  "minY": -3469.6,
+  "maxY": 6683.2
+ },
+ "leafletBounds": [
+  [
+   -3469.6,
+   -3453
+  ],
+  [
+   6683.2,
+   3789.2
+  ]
+ ],
+ "fliserPerNivaa": {
+  "0": 1,
+  "1": 4,
+  "2": 8,
+  "3": 19,
+  "4": 52,
+  "5": 141,
+  "6": 355
+ },
+ "filer": 580,
+ "megabyte": 2.7,
+ "laget": "2026-12-02T12:19:28.388Z"
+}

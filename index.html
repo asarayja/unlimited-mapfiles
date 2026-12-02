@@ -25,13 +25,14 @@
 <div id="map"></div>
 <div class="panel">
   <h1>Unlimited <b>kart-test</b></h1>
-  <h2>Grunnkart</h2>
-  <label><input type="radio" name="base" value="atlas" checked> Atlas (GTA + Cayo)</label>
-  <label><input type="radio" name="base" value="roxwood"> Roxwood (spillkart)</label>
-  <h2>Postkoder</h2>
-  <label><input type="checkbox" id="p2" checked> GTA</label>
-  <label><input type="checkbox" id="prx" checked> Roxwood (bare på Roxwood-kartet)</label>
-  <small>Roxwood-postkodene vises bare på Roxwood-kartet. · <a href="rdr2.html" style="color:#a5b4fc">RedM-kart</a></small>
+  <h2>Kartstil</h2>
+  <label><input type="radio" name="style" value="game" checked> Spillkart (fra Unlimited Map Editor)</label>
+  <label><input type="radio" name="style" value="atlas"> Atlas</label>
+  <h2>Lag</h2>
+  <label><input type="checkbox" id="rox"> Roxwood</label>
+  <label><input type="checkbox" id="race"> Racerbane-øya</label>
+  <label><input type="checkbox" id="postal" checked> Postnumre</label>
+  <small>Roxwood og racerbane-øya kan slås på hver for seg eller sammen, som i Unlimited. Roxwood-postnumrene vises bare med Roxwood på. · <a href="rdr2.html" style="color:#a5b4fc">RedM-kart</a></small>
 </div>
 <div id="pos">X –, Y –</div>
 <script src="vendor/leaflet.js"></script>
@@ -45,31 +46,35 @@ const CRS = L.extend({}, L.CRS.Simple, {
   infinite: true,
 });
 const BOUNDS = L.latLngBounds([L.latLng(13000, 8500), L.latLng(-6500, -8800)]);
-const opt = { minZoom: 0, maxZoom: 9, maxNativeZoom: 7, bounds: BOUNDS, tileSize: 256 };
 const map = L.map('map', { crs: CRS, minZoom: 1, maxZoom: 9, zoomControl: true, attributionControl: false, maxBounds: BOUNDS.pad(0.2) }).setView([2000, -500], 3);
-const bases = {
-  atlas: L.tileLayer('tiles/atlas_cayo/{z}/{x}/{y}.png', opt),
-  roxwood: L.tileLayer('tiles/roxwood/{z}/{x}/{y}.png', opt),
-};
-const over = {
-  p2: L.tileLayer('tiles/postal_02/{z}/{x}/{y}.png', { ...opt, zIndex: 5 }),
-  prx: L.tileLayer('tiles/postal_roxwood/{z}/{x}/{y}.png', { ...opt, zIndex: 6 }),
-};
-let base = bases.atlas.addTo(map), baseName = 'atlas';
-const syncs = {};
-for (const id in over) {
-  const cb = document.getElementById(id);
-  // Roxwood postal codes only belong on the Roxwood map
-  syncs[id] = () => {
-    const allowed = id !== 'prx' || baseName === 'roxwood';
-    cb.disabled = !allowed; cb.parentElement.style.opacity = allowed ? 1 : .45;
-    (cb.checked && allowed) ? over[id].addTo(map) : map.removeLayer(over[id]);
-  };
-  cb.onchange = syncs[id]; syncs[id]();
+// The same sets and order as Unlimited (getMapTiles / getMapOverlays); the game map sets stop at zoom 6
+const layer = (set, native, z) => L.tileLayer(`tiles/${set}/{z}/{x}/{y}.png`, { minZoom: 0, maxZoom: 9, maxNativeZoom: native, bounds: BOUNDS, tileSize: 256, zIndex: z });
+const SEA = { game: '#4a7aa8', atlas: '#006bcd', roxwood: '#587eb7' };
+const $ = (id) => document.getElementById(id);
+let shown = [];
+function update() {
+  const style = document.querySelector('input[name=style]:checked').value;
+  const rox = $('rox').checked, race = $('race').checked, postal = $('postal').checked;
+  const want = [];
+  if (style === 'game') {
+    want.push(['gamemap', 6, 1]);
+    if (rox) want.push(['gamemap_roxwood', 6, 2]);
+  } else want.push([rox ? 'roxwood' : 'atlas_cayo', 7, 1]);
+  if (race) want.push(['raceisland', 7, 3]);
+  if (postal) {
+    want.push([style === 'game' ? 'gamemap_postal' : 'postal_02', style === 'game' ? 6 : 7, 5]);
+    if (rox) want.push([style === 'game' ? 'gamemap_postal_roxwood' : 'postal_roxwood', style === 'game' ? 6 : 7, 6]);
+  }
+  shown.forEach((l) => map.removeLayer(l));
+  shown = want.map(([set, native, z]) => layer(set, native, z).addTo(map));
+  $('map').style.background = style === 'game' ? SEA.game : (rox ? SEA.roxwood : SEA.atlas);
 }
-document.querySelectorAll('input[name=base]').forEach(r => r.onchange = () => {
-  map.removeLayer(base); baseName = r.value; base = bases[r.value].addTo(map); syncs.prx();
-});
+// Link to a view: ?style=atlas&rox=1&race=1&postal=0
+const q = new URLSearchParams(location.search);
+if (q.get('style')) document.querySelectorAll('input[name=style]').forEach((r) => { r.checked = r.value === q.get('style'); });
+for (const id of ['rox', 'race', 'postal']) if (q.has(id)) $(id).checked = q.get(id) === '1';
+document.querySelectorAll('input').forEach((i) => { i.onchange = update; });
+update();
 const pos = document.getElementById('pos');
 map.on('mousemove', e => { pos.textContent = `X ${e.latlng.lng.toFixed(0)}, Y ${e.latlng.lat.toFixed(0)}`; });
 </script>
