@@ -1,0 +1,62 @@
+{
+ "navn": "raceisland",
+ "beskrivelse": "Racerbane-øya fra det gamle kartet, gjennomsiktig overlegg til atlas_cayo (samme flisopplegg).",
+ "crs": {
+  "type": "L.CRS.Simple",
+  "transformation": [
+   0.01422,
+   122.9,
+   -0.01424,
+   146.65
+  ],
+  "scale": "2^z",
+  "flis": 256,
+  "minZoom": 0,
+  "maxZoom": 7,
+  "sti": "{z}/{x}/{y}.png"
+ },
+ "verden": {
+  "minX": 3307.3,
+  "maxX": 4627.1,
+  "minY": 4316,
+  "maxY": 5612.4
+ },
+ "leafletBounds": [
+  [
+   4316,
+   3307.3
+  ],
+  [
+   5612.4,
+   4627.1
+  ]
+ ],
+ "z7Fliser": {
+  "x": [
+   84,
+   94
+  ],
+  "y": [
+   33,
+   42
+  ],
+  "antall": 76
+ },
+ "filer": 117,
+ "sjekk": {
+  "roxwoodMappe": "/home/snalpy/Desktop/unlimited-mapfiles/postal_roxwood",
+  "overlappPiksler": 0,
+  "overlappFliser": [],
+  "atlasMappe": "/home/snalpy/Desktop/unlimited-mapfiles/atlas_cayo",
+  "atlasFliserUnder": 76,
+  "roxwoodLand": {
+   "minX": -8640,
+   "maxX": 950.3,
+   "minY": 3900,
+   "maxY": 12900
+  },
+  "overlappMedRoxwoodLand": false,
+  "avstandTilRoxwood": 2357
+ },
+ "laget": "2026-12-02T13:41:01.182Z"
+}

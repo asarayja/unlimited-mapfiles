@@ -9,12 +9,14 @@
     - 770–999: fra map_postals (gammel Roxwood-postkart), 229 koder (820 fantes ikke)
     - 300–591: nye koder for resten av Roxwood (utkast, 292 koder)
 - `tiles/roxwood/`        – Roxwood-spillkartet (fra Extra Map Tiles-ressursen)
-- `tiles/raceisland/`     – racerbane-øya, gjennomsiktig lag oppå Atlas, Roxwood eller spillkartet
+- `tiles/raceisland/`     – racerbane-øya uten veinavn, gjennomsiktig lag oppå Atlas, Roxwood eller spillkartet (område i `info.json`)
 - `tiles/gamemap*/`       – kartstilen «Spillkart» (zoom 0–6), laget med Unlimited Map Editor («Unlimited-fliser: spillkart»):
     - `gamemap`                – GTA-kartet slik det er redigert, rent uten navn (ingen gatenavn/stedsnavn)
-    - `gamemap_roxwood`        – bare det Roxwood endrer, gjennomsiktig lag oppå `gamemap`
+    - `gamemap_roxwood`        – hele kartet med Roxwood (GTA + Roxwood i ett sett), brukes i stedet for `gamemap` når Roxwood er på
     - `gamemap_postal`         – postnumrene for GTA, gjennomsiktig lag
-    - `gamemap_postal_roxwood` – Roxwood-postnumrene, gjennomsiktig lag (bare med Roxwood på)
+    - `gamemap_postal_roxwood` – alle postnumrene på Roxwood-kartet (GTA + Roxwood), brukes i stedet for `gamemap_postal` når Roxwood er på
+    - Ett grunnkart og ett postnummerlag om gangen (+ øya der den er): færre forespørsler mot GitHub Pages, som har en grense per besøkende.
+      Området til hvert sett står i `info.json` (`leafletBounds`).
 - `tiles/rdr2/`           – RedM-kartet (RDR2, zoom 2–7, jpg). Testside: `rdr2.html`. Kilde: Rockstars kart (s.rsg.sc).
 
 ## Kreditering

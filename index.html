@@ -47,27 +47,34 @@ const CRS = L.extend({}, L.CRS.Simple, {
 });
 const BOUNDS = L.latLngBounds([L.latLng(13000, 8500), L.latLng(-6500, -8800)]);
 const map = L.map('map', { crs: CRS, minZoom: 1, maxZoom: 9, zoomControl: true, attributionControl: false, maxBounds: BOUNDS.pad(0.2) }).setView([2000, -500], 3);
-// The same sets and order as Unlimited (getMapTiles / getMapOverlays); the game map sets stop at zoom 6
-const layer = (set, native, z) => L.tileLayer(`tiles/${set}/{z}/{x}/{y}.png`, { minZoom: 0, maxZoom: 9, maxNativeZoom: native, bounds: BOUNDS, tileSize: 256, zIndex: z });
+// The same sets and order as Unlimited (getMapTiles / getMapOverlays); the game map sets stop at zoom 6.
+// Each game map set is complete for its choice (with or without Roxwood), so only one base set and one postal set
+// are loaded at a time, each only inside its own area (leafletBounds in the set's info.json): fewer requests to GitHub.
+const AREA = {
+  gamemap: [[-4055.6, -4140], [7814.1, 4860]],
+  gamemap_roxwood: [[-4055.6, -6121.9], [9472.3, 4860]],
+  gamemap_postal: [[-3469.6, -3453], [6683.2, 3789.2]],
+  gamemap_postal_roxwood: [[-3469.6, -6017.9], [9432.7, 3789.2]],
+  raceisland: [[4316, 3307], [5613, 4628]],
+};
+const layer = (set, native, z) => L.tileLayer(`tiles/${set}/{z}/{x}/{y}.png`, { minZoom: 0, maxZoom: 9, maxNativeZoom: native, bounds: AREA[set] ? L.latLngBounds(AREA[set]) : BOUNDS, tileSize: 256, zIndex: z });
 const SEA = { game: '#4a7aa8', atlas: '#006bcd', roxwood: '#587eb7' };
 const $ = (id) => document.getElementById(id);
 let shown = [];
 function update() {
   const style = document.querySelector('input[name=style]:checked').value;
   const rox = $('rox').checked, race = $('race').checked, postal = $('postal').checked;
-  const want = [];
-  if (style === 'game') {
-    want.push(['gamemap', 6, 1]);
-    if (rox) want.push(['gamemap_roxwood', 6, 2]);
-  } else want.push([rox ? 'roxwood' : 'atlas_cayo', 7, 1]);
+  const game = style === 'game', want = [];
+  if (game) want.push([rox ? 'gamemap_roxwood' : 'gamemap', 6, 1]);
+  else want.push([rox ? 'roxwood' : 'atlas_cayo', 7, 1]);
   if (race) want.push(['raceisland', 7, 3]);
   if (postal) {
-    want.push([style === 'game' ? 'gamemap_postal' : 'postal_02', style === 'game' ? 6 : 7, 5]);
-    if (rox) want.push([style === 'game' ? 'gamemap_postal_roxwood' : 'postal_roxwood', style === 'game' ? 6 : 7, 6]);
+    if (game) want.push([rox ? 'gamemap_postal_roxwood' : 'gamemap_postal', 6, 5]);
+    else { want.push(['postal_02', 7, 5]); if (rox) want.push(['postal_roxwood', 7, 6]); }
   }
   shown.forEach((l) => map.removeLayer(l));
   shown = want.map(([set, native, z]) => layer(set, native, z).addTo(map));
-  $('map').style.background = style === 'game' ? SEA.game : (rox ? SEA.roxwood : SEA.atlas);
+  $('map').style.background = game ? SEA.game : (rox ? SEA.roxwood : SEA.atlas);
 }
 // Link to a view: ?style=atlas&rox=1&race=1&postal=0
 const q = new URLSearchParams(location.search);
